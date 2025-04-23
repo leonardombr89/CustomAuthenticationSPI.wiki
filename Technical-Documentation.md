@@ -168,12 +168,6 @@ make start-all            # All-in-one: build, inject, run everything
 
 ---
 
-## 🤝 Contributing
-
-Want to extend this SPI? Fork it and explore the `KonneqtAuthenticatorResource.java` as your entry point.
-
----
-
 ## ✅ Unit Testing
 
 This project includes unit tests to ensure the reliability of the authentication logic.
