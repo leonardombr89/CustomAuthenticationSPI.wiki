@@ -1,5 +1,55 @@
 # 🛠️ Technical Documentation: CustomAuthenticationSPI
 
+## ✨ What This SPI Does
+
+This project implements a **custom authentication SPI** for Keycloak 26, allowing **external, decoupled login pages** to authenticate users securely through Keycloak. With this approach:
+
+- You can build your **own login screen** (like with React) completely outside of Keycloak’s UI
+- But still benefit from **Keycloak’s security model**, user management, and token issuance
+- The login is triggered using a **JWT sent via a custom header `X-Konneqt-Token`**
+
+---
+
+## 🧩 How It Works
+
+1. The SPI exposes a custom REST endpoint:  
+   `POST /realms/test/authenticator/konneqt`
+2. A frontend (like React) generates a valid JWT and sends it via `X-Konneqt-Token`
+3. The SPI:
+   - Validates the token
+   - Creates the user in Keycloak if not found
+   - Generates a new signed token
+   - Redirects the user to a frontend profile page with this token in the URL
+
+This enables seamless external login while preserving the full power of Keycloak.
+
+---
+
+## ⚙️ How We Built It
+
+1. The Java class `KonneqtAuthenticatorResource.java` implements the custom logic
+2. It's registered via `KonneqtAuthenticatorFactory.java`
+3. The code is packaged as a `.jar` with Maven using:
+   ```bash
+   mvn clean package
+   ```
+4. Then we copy the JAR into Keycloak:
+   ```bash
+   docker cp target/CustomAuthenticationSPI-1.0-SNAPSHOT.jar keycloak_web:/opt/keycloak/providers
+   ```
+5. Finally, Keycloak is rebuilt to load the SPI:
+   ```bash
+   docker exec -it keycloak_web /opt/keycloak/bin/kc.sh build
+   ```
+
+You can also run all of this with:
+```bash
+make start-all
+```
+
+---
+# 🛠️ Technical Documentation: CustomAuthenticationSPI
+
 ## 🔍 Overview
 
 This project introduces a **custom Keycloak SPI** (Service Provider Interface) that enables authentication via a custom header `X-Konneqt-Token`. It supports:
@@ -121,4 +171,3 @@ make start-all            # All-in-one: build, inject, run everything
 ## 🤝 Contributing
 
 Want to extend this SPI? Fork it and explore the `KonneqtAuthenticatorResource.java` as your entry point.
-
