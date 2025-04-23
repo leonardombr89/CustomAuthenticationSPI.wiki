@@ -165,9 +165,3 @@ make start-all            # All-in-one: build, inject, run everything
 - JWT must be validated and signed server-side
 - Expiration and iat are enforced
 - No client credentials are required
-
----
-
-## 🤝 Contributing
-
-Want to extend this SPI? Fork it and explore the `KonneqtAuthenticatorResource.java` as your entry point.
