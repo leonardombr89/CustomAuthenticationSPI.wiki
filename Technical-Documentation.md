@@ -165,3 +165,42 @@ make start-all            # All-in-one: build, inject, run everything
 - JWT must be validated and signed server-side
 - Expiration and iat are enforced
 - No client credentials are required
+
+---
+
+## 🤝 Contributing
+
+Want to extend this SPI? Fork it and explore the `KonneqtAuthenticatorResource.java` as your entry point.
+
+---
+
+## ✅ Unit Testing
+
+This project includes unit tests to ensure the reliability of the authentication logic.
+
+### 🧪 Testing Tools
+
+- **JUnit 5**: For structuring and running tests
+- **Mockito**: For mocking Keycloak’s internal services like `KeycloakSession`, `RealmModel`, and `UserModel`
+
+### 🧬 What is Tested
+
+- JWT validation logic (via `TokenValidator`)
+- User creation logic:
+  - User is retrieved from the realm
+  - If not found, it is created and initialized with email, username, and enabled status
+- JWT generation for the response
+
+### 📁 Example Test Classes
+
+- `KonneqtAuthenticatorResourceTest.java`
+- `TokenValidatorTest.java`
+
+You can run the tests with:
+
+```bash
+mvn test
+```
+
+These tests ensure that your SPI logic works in isolation, even without a running Keycloak instance.
+
